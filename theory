@@ -1,0 +1,41 @@
+Spring Data JPA is not an ORM.
+==> It is a repository abstraction framework that orchestrates JPA providers (Hibernate, EclipseLink) and integrates
+    them cleanly with Spring’s infrastructure.
+In layered architecture terms:
+Controller
+   ↓
+Service (business logic, transactions)
+   ↓
+Spring Data Repository (abstraction)
+   ↓
+JPA (specification)
+   ↓
+Hibernate (implementation)
+   ↓
+Database
+
+Without Spring Data:
+Manual EntityManager injection
+Explicit transaction demarcation
+Repetitive CRUD logic
+Error-prone query handling
+
+JpaRepository adds:
+
+Batch persistence support
+Flush control
+JPA-specific optimizations
+
+PagingAndSortingRepository
+Why Pagination Is Mandatory
+
+Without pagination:
+Full table scan
+Memory pressure
+Slow APIs
+Denial-of-service risk
+Pagination:
+Limits result set size
+Controls memory footprint
+Improves perceived performance
+
